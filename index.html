@@ -146,11 +146,12 @@
   .hero { background: var(--feature-background); padding: 64px 0; }
   .hero-panel {
     background: var(--surface); border-radius: var(--radius-panel);
-    display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: start;
-    padding: 64px; min-height: min(85vh, 760px);
+    display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start;
+    padding: 64px;
   }
   .hero-head { grid-column: 1 / -1; display: grid; gap: 16px; }
   .hero-copy { display: grid; gap: 24px; justify-items: start; }
+  .hero-copy .prose { max-width: 40em; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
   /* 見出し：ライブ変換を見出しそのもので見せる */
   .hero-title { font-feature-settings: "palt" 1; }
@@ -184,14 +185,6 @@
   .hero-meta span + span::before { content: "／"; margin: 0 4px; }
 
   /* 見せ場：ライブ変換の画面の断片 */
-  .demo { border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); padding: 24px; display: grid; gap: 16px; }
-  .demo-row { display: grid; gap: 4px; }
-  .demo-field { border: 1px solid var(--control-border); border-radius: var(--radius-control); padding: 12px 16px; font-family: var(--font-display); font-weight: 700; }
-  .demo-field .conv { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .demo-field .ruby { display: block; }
-  .demo-field.is-done { background: var(--success-bg); }
-  .demo .typed { font-family: var(--font-numeric); }
-  .demo-arrow { display: flex; justify-content: center; }
 
   /* セクション */
   section { padding: 112px 0; }
@@ -349,59 +342,42 @@
             <a class="btn btn-secondary el-label" href="#install">インストールの手順を見る</a>
           </div>
           <p class="el-caption hero-meta" aria-live="polite"><span>Windows 10 / 11（64 ビット）</span><span id="release-version">最新版</span><span id="release-size">約 110 MB</span><span id="release-date" hidden></span></p>
-          <div class="trial-card trial-note" role="region" aria-label="試験版">
-            <p class="trial-head"><span class="trial-badge el-label">試験版</span><span class="el-label" id="trial-version">v1.2.14</span></p>
-            <p class="el-caption">通常版の機能に加えて、次の機能を試せます。</p>
-            <ul class="trial-features">
-              <li>
-                <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>E</kbd></span>
-                <span class="trial-what"><strong>英語にする</strong><span class="trial-example el-caption">会議の時間が3時に変わりました → The meeting time has been changed to 3 PM.</span></span>
-              </li>
-              <li>
-                <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>R</kbd></span>
-                <span class="trial-what"><strong>「だ・である」調にする</strong><span class="trial-example el-caption">次回の会議は来月十日に開催します。 → 次回の会議は来月十日に開催する。</span></span>
-              </li>
-              <li>
-                <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>Y</kbd></span>
-                <span class="trial-what"><strong>やさしい日本語にする</strong><span class="trial-example el-caption">運動会は雨天の場合翌日に順延します → 運動会は 雨なら、次の日 にします。</span></span>
-              </li>
-              <li>
-                <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F1</kbd>〜<kbd>F6</kbd></span>
-                <span class="trial-what"><strong>学年別漢字モード（小1〜小6）に切り替え</strong><span class="trial-example el-caption"><kbd>F12</kbd> で解除。入力中の札に「ELMO_key 小2」のように出ます</span></span>
-              </li>
-              <li>
-                <span class="trial-key"><span class="ui">辞書ツール</span> → <span class="ui">管理</span></span>
-                <span class="trial-what"><strong>Excel・表から一括登録</strong><span class="trial-example el-caption">名簿の名前や学校名を、Excel からコピーして貼り付けるだけでまとめて登録。<a href="#faq-bulk-dictionary" data-open-details>やり方</a></span></span>
-              </li>
-            </ul>
-            <p class="el-caption">AI の書き直しは、文字を打っている途中（Enter を押す前）にキーを押します。Enter で確定、Esc で元に戻ります。AI のモデル（約 2GB）は、設定画面でチェックを入れると自動でダウンロードされます。</p>
-            <div class="trial-actions">
-              <a class="btn btn-secondary el-label" href="#faq-ai-rewrite" data-open-details>使い方と準備を見る</a>
-            </div>
-          </div>
           <div class="notice notice--warning el-caption" role="note">
             <svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-warn"/></svg>
             <p><strong>注意：</strong>Mozkey や Mozc が入っている PC では、先にアンインストールしてください。同じしくみを使っているため、一緒には入れられません。<a href="#uninstall">アンインストールの方法</a></p>
           </div>
         </div>
+        <div class="trial-card trial-note" role="region" aria-label="試験版">
+          <p class="trial-head"><span class="trial-badge el-label">試験版</span><span class="el-label" id="trial-version">v1.2.14</span></p>
+          <p class="el-caption">通常版の機能に加えて、次の機能を試せます。</p>
+          <ul class="trial-features">
+            <li>
+              <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>E</kbd></span>
+              <span class="trial-what"><strong>英語にする</strong><span class="trial-example el-caption">会議の時間が3時に変わりました → The meeting time has been changed to 3 PM.</span></span>
+            </li>
+            <li>
+              <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>R</kbd></span>
+              <span class="trial-what"><strong>「だ・である」調にする</strong><span class="trial-example el-caption">次回の会議は来月十日に開催します。 → 次回の会議は来月十日に開催する。</span></span>
+            </li>
+            <li>
+              <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>Y</kbd></span>
+              <span class="trial-what"><strong>やさしい日本語にする</strong><span class="trial-example el-caption">運動会は雨天の場合翌日に順延します → 運動会は 雨なら、次の日 にします。</span></span>
+            </li>
+            <li>
+              <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F1</kbd>〜<kbd>F6</kbd></span>
+              <span class="trial-what"><strong>学年別漢字モード（小1〜小6）に切り替え</strong><span class="trial-example el-caption"><kbd>F12</kbd> で解除。入力中の札に「ELMO_key 小2」のように出ます</span></span>
+            </li>
+            <li>
+              <span class="trial-key"><span class="ui">辞書ツール</span> → <span class="ui">管理</span></span>
+              <span class="trial-what"><strong>Excel・表から一括登録</strong><span class="trial-example el-caption">名簿の名前や学校名を、Excel からコピーして貼り付けるだけでまとめて登録。<a href="#faq-bulk-dictionary" data-open-details>やり方</a></span></span>
+            </li>
+          </ul>
+          <p class="el-caption">AI の書き直しは、文字を打っている途中（Enter を押す前）にキーを押します。Enter で確定、Esc で元に戻ります。AI のモデル（約 2GB）は、設定画面でチェックを入れると自動でダウンロードされます。</p>
+          <div class="trial-actions">
+            <a class="btn btn-secondary el-label" href="#faq-ai-rewrite" data-open-details>使い方と準備を見る</a>
+          </div>
+        </div>
 
-        <figure class="demo" aria-label="ライブ変換の例：かいぎのしりょう と打つ様子">
-          <p class="el-small">ライブ変換の例</p>
-          <div class="demo-row">
-            <p class="el-caption">「<span class="typed">kaigino</span>」まで打ったところ</p>
-            <p class="demo-field el-title"><span class="conv">会議の</span></p>
-          </div>
-          <div class="demo-arrow" aria-hidden="true"><svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-down"/></svg></div>
-          <div class="demo-row">
-            <p class="el-caption">続けて「<span class="typed">shiryou</span>」と打つと</p>
-            <p class="demo-field el-title"><span class="conv">会議の資料</span></p>
-          </div>
-          <div class="demo-arrow" aria-hidden="true"><svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-down"/></svg></div>
-          <div class="demo-row">
-            <p class="el-caption"><kbd>Enter</kbd> で確定</p>
-            <p class="demo-field is-done el-title">会議の資料</p>
-          </div>
-        </figure>
       </div>
     </div>
   </div>
