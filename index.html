@@ -249,6 +249,9 @@
   .answer > * { min-width: 0; }
   pre { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-control); padding: 12px 16px; overflow-x: auto; white-space: pre; }
   .answer ol { margin: 0; padding-left: 24px; }
+  .answer h4 { margin: 12px 0 0; font-size: 1.05rem; }
+  pre.prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy-row { display: flex; justify-content: flex-start; }
 
   /* 締めの呼びかけ */
   .band { background: var(--band-fill); padding: 80px 0; }
@@ -631,6 +634,66 @@
               <li>最初は<strong>新しい辞書</strong>に登録します。うまくいかなかったときは、辞書ツールの左の一覧でその辞書を右クリックして「削除」すれば元に戻ります。</li>
               <li>登録した語は、この PC の中にだけ保存されます。外に送られることはありません。</li>
             </ul>
+
+            <h4 id="bulk-excel">Excel での表の作り方</h4>
+            <ol>
+              <li>1 行目に見出しを入れます。A 列に「読み」、B 列に「単語」と書きます。</li>
+              <li>2 行目から、1 行に 1 語ずつ入れます。人の名前は「山田 太郎」「やまだ たろう」のように、<strong>姓と名の間に空白</strong>を入れます。</li>
+              <li>学校名と地名など、品詞の違う語をいっしょに登録したいときは、C 列に「品詞」と見出しを付けます。そして行ごとに「人名」「組織」「地名」「固有名詞」のどれかを入れます。品詞の列がないときは、登録の画面で選んだ品詞になります。</li>
+              <li>名簿に「ふりがな」の列がすでにあれば、そのまま使えます。番号や性別などのほかの列は選ばずに、<strong>「氏名」と「ふりがな」の列だけ</strong>を選んでコピーしてください。</li>
+            </ol>
+            <table class="example-table el-caption">
+              <caption>品詞の列を付けた例</caption>
+              <thead><tr><th>読み</th><th>単語</th><th>品詞</th></tr></thead>
+              <tbody>
+                <tr><td>けんりつみなみこうこう</td><td>県立南高校</td><td>組織</td></tr>
+                <tr><td>ちゅうおうく</td><td>中央区</td><td>地名</td></tr>
+                <tr><td>やまだ たろう</td><td>山田 太郎</td><td>人名</td></tr>
+              </tbody>
+            </table>
+            <p class="el-caption">ヒント：Excel で名前を B 列に手で打ち込んだ場合は、A2 に <code>=PHONETIC(B2)</code> と入れて下の行までコピーすると、読み（カタカナ）が出ます。ほかから貼り付けた名前では、読みが出ないことがあります。</p>
+
+            <h4 id="bulk-ai">AI に表を作ってもらう（プロンプトの例）</h4>
+            <p>名前や学校名の一覧から、Copilot や ChatGPT などの AI に表を作ってもらうこともできます。</p>
+            <ol>
+              <li>下の文をコピーし、AI の入力欄に貼り付けます。最後の行を消して、一覧を貼り付けて送ります。</li>
+              <li>AI が出した CSV（「読み,単語」で始まる部分）をコピーします。</li>
+              <li>登録の画面で <span class="ui">コピーした表を貼り付け</span> を押します。Excel を使わずに登録できます。</li>
+            </ol>
+            <p><strong>人の名前の場合</strong></p>
+            <pre class="prompt el-caption" id="prompt-names">次の名前の一覧を、辞書登録用の CSV にしてください。
+・1 行目は「読み,単語」にしてください。
+・2 行目から、1 行に 1 人ずつ「読み,単語」の順で書いてください。
+・「単語」は名前の漢字で、姓と名の間に半角の空白を 1 つ入れてください。
+・「読み」はひらがなで、姓と名の間に半角の空白を 1 つ入れてください。
+・一覧に読みが書いてあるときは、その読みをそのまま使ってください。
+・読みが分からない名前は、推測せずに読みを空欄にしてください。
+・CSV だけをコードブロックで出力し、説明は書かないでください。
+
+（ここに名前の一覧を貼り付けます）</pre>
+            <div class="copy-row"><button type="button" class="btn btn-secondary el-label" data-copy="prompt-names">この文をコピー</button></div>
+            <p><strong>学校名・地名などの場合</strong></p>
+            <pre class="prompt el-caption" id="prompt-places">次の学校名・地名などの一覧を、辞書登録用の CSV にしてください。
+・1 行目は「読み,単語,品詞」にしてください。
+・2 行目から、1 行に 1 語ずつ「読み,単語,品詞」の順で書いてください。
+・「読み」はひらがなで書いてください。
+・「品詞」は、学校・会社・団体の名前なら「組織」、地名なら「地名」、人の名前なら「人名」、そのほかは「固有名詞」と書いてください。
+・読みが分からないものは、推測せずに読みを空欄にしてください。
+・CSV だけをコードブロックで出力し、説明は書かないでください。
+
+（ここに一覧を貼り付けます）</pre>
+            <div class="copy-row"><button type="button" class="btn btn-secondary el-label" data-copy="prompt-places">この文をコピー</button></div>
+            <ul>
+              <li><strong>児童生徒の名前などの個人情報は、学校や自治体で使ってよいと決められている AI にだけ入れてください。</strong></li>
+              <li>名前の読みは AI の推測なので、まちがっていることがあります。登録する前に、画面の一覧で必ず確かめてください。読みが空欄の行は赤い字になり、登録されません。</li>
+            </ul>
+
+            <h4 id="bulk-limit">何語まで登録できる？</h4>
+            <ul>
+              <li>1 つの辞書に <strong>100 万語</strong>まで、辞書は <strong>100 個</strong>まで作れます。学校全体の名簿（数千語）でも十分に入ります。</li>
+              <li>「姓と名も別に登録する」がオンのときは、1 人につき「氏名」「姓」「名」の 3 語になります。同じ語は 1 回だけ登録します。</li>
+              <li>一度に開けるファイルは 16MB までです（数十万行ほど）。確認の一覧には先頭の 1,000 行だけが出ますが、登録はすべての行に対して行います。</li>
+            </ul>
           </div>
         </details>
 
@@ -876,6 +939,37 @@
     window.addEventListener("hashchange", openFromHash);
     openFromHash();
   })();
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var source = document.getElementById(button.getAttribute('data-copy'));
+      var label = button.getAttribute('data-label') || button.textContent;
+      button.setAttribute('data-label', label);
+      function show(text) {
+        button.textContent = text;
+        setTimeout(function () { button.textContent = label; }, 3000);
+      }
+      function selectSource() {
+        var range = document.createRange();
+        range.selectNodeContents(source);
+        var selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      function fallback() {
+        selectSource();
+        var copied = false;
+        try { copied = document.execCommand('copy'); } catch (e) {}
+        show(copied ? 'コピーしました' : '選択しました。Ctrl + C でコピーしてください');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(source.textContent).then(function () {
+          show('コピーしました');
+        }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
 </script>
 </body>
 </html>
