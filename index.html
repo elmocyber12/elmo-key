@@ -278,6 +278,25 @@
     .key-row { grid-template-columns: 96px 1fr; }
     details { padding: 0 16px; }
   }
+  /* 音声入力のバブル（実物と同じ形・動き。画面写真ではなく図） */
+  .bubble-looks { list-style: none; margin: 12px 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-end; }
+  .bubble-looks li { display: grid; justify-items: center; gap: 6px; margin: 0; }
+  .bubble-looks svg, .bubble-looks img { display: block; height: 56px; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28)); }
+  .bubble-looks .b-ripple rect { animation: b-ripple 1.05s ease-in-out infinite; }
+  .bubble-looks .b-bars rect { transform-box: fill-box; transform-origin: center; animation: b-bar 0.9s ease-in-out infinite alternate; }
+  .bubble-looks .b-shine { animation: b-shine 1.1s linear infinite; }
+  .bubble-looks rect:nth-child(2) { animation-delay: -0.13s; }
+  .bubble-looks rect:nth-child(3) { animation-delay: -0.26s; }
+  .bubble-looks rect:nth-child(4) { animation-delay: -0.39s; }
+  .bubble-looks rect:nth-child(5) { animation-delay: -0.52s; }
+  .bubble-looks .b-bars rect:nth-child(2) { animation-delay: -0.5s; }
+  .bubble-looks .b-bars rect:nth-child(4) { animation-delay: -0.2s; }
+  @keyframes b-ripple { 0%, 100% { transform: translateY(2.8px); } 50% { transform: translateY(-2.8px); } }
+  @keyframes b-bar { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+  @keyframes b-shine { from { transform: translateX(-60px); } to { transform: translateX(170px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bubble-looks rect, .bubble-looks .b-shine { animation: none !important; }
+  }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; }
@@ -335,7 +354,7 @@
               <svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-download"/></svg>
               <span id="download-label">Windows 版をダウンロード</span>
             </a>
-            <a class="btn btn-secondary btn-large el-lead" id="trial-download" href="https://github.com/elmocyber12/elmo-key/releases/download/v1.2.14/ELMO_key_x64.msi" style="font-weight:700">
+            <a class="btn btn-secondary btn-large el-lead" id="trial-download" href="https://github.com/elmocyber12/elmo-key/releases/download/v1.3.5/ELMO_key_x64.msi" style="font-weight:700">
               <svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-download"/></svg>
               <span>試験版をダウンロード</span>
             </a>
@@ -348,9 +367,13 @@
           </div>
         </div>
         <div class="trial-card trial-note" role="region" aria-label="試験版">
-          <p class="trial-head"><span class="trial-badge el-label">試験版</span><span class="el-label" id="trial-version">v1.2.14</span></p>
+          <p class="trial-head"><span class="trial-badge el-label">試験版</span><span class="el-label" id="trial-version">v1.3.5</span></p>
           <p class="el-caption">通常版の機能に加えて、次の機能を試せます。</p>
           <ul class="trial-features">
+            <li>
+              <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd><br>またはバブル</span>
+              <span class="trial-what"><strong>声で入力する（音声入力）</strong><span class="trial-example el-caption">話した内容が、打ったときと同じように漢字に変換されて入ります。声は PC の外に出ません。<a href="#faq-voice" data-open-details>使い方</a></span></span>
+            </li>
             <li>
               <span class="trial-key"><kbd>Ctrl</kbd> + <kbd>E</kbd></span>
               <span class="trial-what"><strong>英語にする</strong><span class="trial-example el-caption">会議の時間が3時に変わりました → The meeting time has been changed to 3 PM.</span></span>
@@ -372,7 +395,7 @@
               <span class="trial-what"><strong>Excel・表から一括登録</strong><span class="trial-example el-caption">名簿の名前や学校名を、Excel からコピーして貼り付けるだけでまとめて登録。<a href="#faq-bulk-dictionary" data-open-details>やり方</a></span></span>
             </li>
           </ul>
-          <p class="el-caption">AI の書き直しは、文字を打っている途中（Enter を押す前）にキーを押します。Enter で確定、Esc で元に戻ります。AI のモデル（約 2GB）は、設定画面でチェックを入れると自動でダウンロードされます。</p>
+          <p class="el-caption">試験版は音声認識のデータが入っているため、ファイルが約 560 MB あります。AI の書き直しは、文字を打っている途中（Enter を押す前）にキーを押します。Enter で確定、Esc で元に戻ります。AI のモデル（約 2GB）は、設定画面でチェックを入れると自動でダウンロードされます。</p>
           <div class="trial-actions">
             <a class="btn btn-secondary el-label" href="#faq-ai-rewrite" data-open-details>使い方と準備を見る</a>
           </div>
@@ -540,7 +563,7 @@
             <svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <div class="answer">
-            <p>ありません。変換も AI の補正も PC の中で行い、AI が覚えた内容も PC の中に保存します。インストール時に、外部と通信しないよう Windows ファイアウォールの設定も追加します。</p>
+            <p>ありません。変換も AI の補正も PC の中で行い、AI が覚えた内容も PC の中に保存します。音声入力（試験版）の声も PC の中だけで文字にし、録音を外に送ったり保存したりはしません。インストール時に、外部と通信しないよう Windows ファイアウォールの設定も追加します。</p>
           </div>
         </details>
 
@@ -588,7 +611,7 @@
             <svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <div class="answer">
-            <p><strong>試験版（1.2.14）の機能です。</strong>人の名前・学校名・地名などの固有名詞を、Excel の表からまとめて登録できます。</p>
+            <p><strong>試験版の機能です。</strong>人の名前・学校名・地名などの固有名詞を、Excel の表からまとめて登録できます。</p>
             <ol>
               <li>Excel で、<strong>「読み」と「単語（名前など）」の列が入った表</strong>を選び、<kbd>Ctrl</kbd> + <kbd>C</kbd> でコピーします。見出しの行や、出席番号・性別などのほかの列は、入っていても入っていなくてもかまいません。</li>
               <li>画面右下の「あ」を右クリック →「辞書ツール」→ 左下の <span class="ui">管理</span> → <span class="ui">Excel・表から一括登録</span> を開きます。</li>
@@ -711,7 +734,37 @@
               <li><strong>ふりがなを付ける</strong>：「漢字（かんじ）」の形で読みを付けて入力します。</li>
             </ul>
             <p>どちらかを使っている間は、AI ライブ補正は働きません。</p>
-            <p><strong>試験版（1.2.14）</strong>では、<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F1</kbd>〜<kbd>F6</kbd> で小学 1〜6 年、<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F12</kbd> で解除に、キーですぐ切り替えられます。入力中の札に「ELMO_key 小2」のように今の学年が出ます。ほかのアプリのショートカット（Word の <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F12</kbd> など）とぶつかるときは、設定画面の「一般」タブのキー設定で、別のキーに変えたり外したりできます。</p>
+            <p><strong>試験版</strong>では、<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F1</kbd>〜<kbd>F6</kbd> で小学 1〜6 年、<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F12</kbd> で解除に、キーですぐ切り替えられます。入力中の札に「ELMO_key 小2」のように今の学年が出ます。ほかのアプリのショートカット（Word の <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F12</kbd> など）とぶつかるときは、設定画面の「一般」タブのキー設定で、別のキーに変えたり外したりできます。</p>
+          </div>
+        </details>
+
+        <details id="faq-voice">
+          <summary>声で入力したい（音声入力、試験版）
+            <svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-down"/></svg>
+          </summary>
+          <div class="answer">
+            <p><strong>試験版の機能です。</strong>入力欄で <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> を押すか、画面に出る丸いボタン（バブル）を押すと聞き始めます。もう一度押すと終わります。</p>
+            <ul class="bubble-looks" aria-label="バブルの見た目">
+              <li><img src="images/elmo-bubble-icon.png" width="56" height="56" alt=""><span class="el-caption">待っているとき</span></li>
+              <li><svg viewBox="4 4 56 56" width="56" height="56" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E81248"/><stop offset="1" stop-color="#FF8C14"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#bg1)"/><g class="b-ripple" fill="#fff"><rect x="14.4" y="29.6" width="4.8" height="4.8" rx="2.4"/><rect x="22.0" y="29.6" width="4.8" height="4.8" rx="2.4"/><rect x="29.6" y="29.6" width="4.8" height="4.8" rx="2.4"/><rect x="37.2" y="29.6" width="4.8" height="4.8" rx="2.4"/><rect x="44.8" y="29.6" width="4.8" height="4.8" rx="2.4"/></g></svg><span class="el-caption">準備中</span></li>
+              <li><svg viewBox="4 4 56 56" width="56" height="56" aria-hidden="true"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E81248"/><stop offset="1" stop-color="#FF8C14"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#bg2)"/><g class="b-bars" fill="#fff"><rect x="14.4" y="26.0" width="4.8" height="12" rx="2.4"/><rect x="22.0" y="22.0" width="4.8" height="20" rx="2.4"/><rect x="29.6" y="19.0" width="4.8" height="26" rx="2.4"/><rect x="37.2" y="22.0" width="4.8" height="20" rx="2.4"/><rect x="44.8" y="26.0" width="4.8" height="12" rx="2.4"/></g></svg><span class="el-caption">聞いている（声に合わせて動く）</span></li>
+              <li><svg viewBox="0 0 159 56" width="159" height="56" aria-hidden="true"><defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E81248"/><stop offset="1" stop-color="#FF8C14"/></linearGradient><linearGradient id="bs3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="bc3"><rect width="159" height="56" rx="28"/></clipPath></defs><rect width="159" height="56" rx="28" fill="url(#bg3)"/><g clip-path="url(#bc3)"><rect class="b-shine" x="0" y="0" width="56" height="56" fill="url(#bs3)"/></g><text x="79.5" y="33.5" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="16" font-weight="700" font-family="'Noto Sans JP', 'Yu Gothic UI', sans-serif">仕上げ中…</text></svg><span class="el-caption">止めたあと（最後の文が入るまで）</span></li>
+            </ul>
+            <ul>
+              <li>話している途中から、入力欄に下線付きの文字が出ます。ひと区切り話し終えると、AI が文全体を見て漢字を整えます。</li>
+              <li>次の文を話し始めると、前の文は自動で確定します。最後の文は <kbd>Enter</kbd> で確定します。</li>
+              <li>英数入力（「A」）のときにバブルを押しても聞き始めます。聞いている間だけ「あ」になり、終わると「A」に戻ります。</li>
+              <li>別のウインドウに移ると一時停止し、離れている間の声は入りません。元の入力欄に戻ると続きから聞きます。キーボードで打っている間も止まります。</li>
+              <li>バブルは、長押しで取り消し（それまでに入った文はそのまま）、ドラッグで移動、右クリックで隠せます。</li>
+            </ul>
+            <p>使う前に：</p>
+            <ul>
+              <li>マイクが必要です（ノート PC の内蔵マイクでも使えます）。</li>
+              <li>Windows の <span class="ui">設定</span> → <span class="ui">プライバシーとセキュリティ</span> → <span class="ui">マイク</span> で、「<span class="ui">デスクトップ アプリがマイクにアクセスできるようにする</span>」をオンにしてください。</li>
+              <li>パスワードの入力欄では使えません。管理者として動いているアプリでは、バブルが押せないので <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> を使ってください。</li>
+              <li>試験版を入れたあとは、PC の再起動をおすすめします（開いていたアプリに新しい版が読み込まれます）。</li>
+            </ul>
+            <p>声は PC の中だけで文字にします。人の名前や専門の言葉は聞きまちがえることがあるので、入った文を確かめてから使ってください。</p>
           </div>
         </details>
 
@@ -720,7 +773,7 @@
             <svg class="el-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-down"/></svg>
           </summary>
           <div class="answer">
-            <p><strong>試験版（1.2.14）の機能です。</strong>文字を打っている途中（確定する前）に次のキーを押すと、AI が書き直します。<kbd>Enter</kbd> で確定、<kbd>Esc</kbd> で元の文に戻ります。</p>
+            <p><strong>試験版の機能です。</strong>文字を打っている途中（確定する前）に次のキーを押すと、AI が書き直します。<kbd>Enter</kbd> で確定、<kbd>Esc</kbd> で元の文に戻ります。</p>
             <ul>
               <li><kbd>Ctrl</kbd> + <kbd>E</kbd>：英語</li>
               <li><kbd>Ctrl</kbd> + <kbd>R</kbd>：「だ・である」調</li>
