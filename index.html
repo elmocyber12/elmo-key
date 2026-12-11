@@ -448,7 +448,7 @@
           <tr><th scope="row" class="el-label">種類</th><td>64 ビット版（x64）。ARM 版の Windows には対応していません。</td></tr>
           <tr><th scope="row" class="el-label">メモリ</th><td>8 GB 以上をおすすめします</td></tr>
           <tr><th scope="row" class="el-label">インストール</th><td>管理者の許可が必要です（途中で「はい」を押す画面が出ます）</td></tr>
-          <tr><th scope="row" class="el-label">料金</th><td>無料（オープンソースソフトウェア）</td></tr>
+          <tr><th scope="row" class="el-label">料金</th><td>無料</td></tr>
         </tbody>
       </table>
       <details class="inline">
@@ -838,12 +838,11 @@
 <footer>
   <div class="wrap el-caption">
     <nav class="el-label" aria-label="関連リンク">
-      <a id="link-source" href="#">ソースコード（GitHub）</a>
       <a id="link-releases" href="#">すべてのリリース</a>
       <a id="link-credits" href="#">ライセンスとクレジット</a>
       <a id="link-qt" href="#">Qt のソースコード</a>
     </nav>
-    <p class="prose">エルモキー（ELMO_key）は、<a href="https://github.com/koyasi777/mozkey">Mozkey</a>（koyasi777）と <a href="https://github.com/google/mozc">Mozc</a>（Google）をもとにしたオープンソースソフトウェアです。Google や koyasi777 の公式製品ではありません。AI モデルには Zenz（Miwa-Keita）を、AI の実行には llama.cpp を使っています。</p>
+    <p class="prose">エルモキー（ELMO_key）は、<a href="https://github.com/koyasi777/mozkey">Mozkey</a>（koyasi777）と <a href="https://github.com/google/mozc">Mozc</a>（Google）をもとにしています。Google や koyasi777 の公式製品ではありません。AI モデルには Zenz（Miwa-Keita）を、AI の実行には llama.cpp を使っています。</p>
     <p>Copyright 2026 ELMO_key contributors. Portions Copyright 2026 koyasi777, 2010-2026 Google LLC.</p>
   </div>
 </footer>
@@ -938,7 +937,6 @@
       b.href = base + "/releases/latest/download/" + ASSET;
       b.removeAttribute("aria-disabled");
     });
-    document.getElementById("link-source").href = base;
     document.getElementById("link-releases").href = base + "/releases";
     document.getElementById("link-credits").href = base + "/blob/main/THIRD_PARTY_NOTICES.md";
     document.getElementById("link-qt").href = base + "/releases/latest";
